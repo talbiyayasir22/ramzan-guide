@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Ramadan Mubarak</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --gold: #d4a843;
+    --gold-light: #f0d07a;
+    --dark: #0a0e1a;
+    --dark-mid: #111827;
+    --dark-card: #161d30;
+    --green: #2e7d4f;
+    --green-light: #3da86a;
+    --cream: #f5efe0;
+    --text-light: #e8dcc8;
+    --text-muted: #9a8f72;
+  }
+
+  * {
+    margin: 0; padding: 0;
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: 'Cormorant Garamond', serif;
+    background: var(--dark);
+    color: var(--text-light);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ===== STARS BG ===== */
+  .stars {
+    position: fixed; inset: 0;
+    z-index: 0;
+    pointer-events: none;
+  }
+  .star {
+    position: absolute;
+    background: #fff;
+    border-radius: 50%;
+    animation: twinkle var(--dur) ease-in-out infinite alternate;
+  }
+  @keyframes twinkle {
+    0% { opacity: 0.2; transform: scale(0.8); }
+    100% { opacity: 1; transform: scale(1.2); }
+  }
+
+  /* ===== HEADER / HERO ===== */
+  .hero {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 40px 20px;
+    background: linear-gradient(180deg, rgba(10,14,26,0) 0%, rgba(10,14,26,0.85) 100%);
+  }
+
+  .moon-container {
+    position: relative;
+    width: 140px; height: 140px;
+    margin-bottom: 30px;
+    animation: floatMoon 4s ease-in-out infinite;
+  }
+  .moon {
+    width: 140px; height: 140px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #fff7cc, var(--gold-light) 50%, var(--gold) 100%);
+    box-shadow:
+      0 0 40px rgba(212,168,67,0.5),
+      0 0 80px rgba(212,168,67,0.25),
+      0 0 140px rgba(212,168,67,0.1);
+    position: relative;
+    z-index: 2;
+  }
+  .moon-shadow {
+    position: absolute;
+    top: -8px; left: 18px;
+    width: 140px; height: 140px;
+    border-radius: 50%;
+    background: var(--dark);
+    z-index: 3;
+  }
+  @keyframes floatMoon {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+  }
+
+  .hero h1 {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: clamp(2.2rem, 6vw, 4.2rem);
+    color: var(--gold);
+    text-shadow: 0 0 30px rgba(212,168,67,0.4);
+    letter-spacing: 4px;
+    margin-bottom: 10px;
+    animation: fadeDown 1s ease forwards;
+    opacity: 0;
+  }
+  .hero .subtitle {
+    font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+    color: var(--text-muted);
+    font-style: italic;
+    font-weight: 300;
+    letter-spacing: 2px;
+    animation: fadeDown 1s 0.3s ease forwards;
+    opacity: 0;
+  }
+  .hero .dua-line {
+    margin-top: 28px;
+    font-size: clamp(1rem, 2vw, 1.25rem);
+    color: var(--text-light);
+    font-style: italic;
+    font-weight: 300;
+    max-width: 600px;
+    line-height: 1.8;
+    animation: fadeDown 1s 0.6s ease forwards;
+    opacity: 0;
+    border-left: 2px solid var(--gold);
+    padding-left: 20px;
+    text-align: left;
+  }
+
+  /* ===== SCROLL ARROW ===== */
+  .scroll-arrow {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+    cursor: pointer;
+  }
+  .scroll-arrow span {
+    display: block;
+    width: 24px; height: 24px;
+    border-right: 2px solid var(--gold);
+    border-bottom: 2px solid var(--gold);
+    transform: rotate(45deg);
+    animation: bounce 1.8s infinite;
+  }
+  @keyframes bounce {
+    0%, 100% { transform: rotate(45deg) translate(0); opacity: 1; }
+    50% { transform: rotate(45deg) translate(6px, 6px); opacity: 0.4; }
+  }
+
+
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-18px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+
+
+
+
+  /* ===== SECTIONS ===== */
+  section {
+    position: relative;
+    z-index: 1;
+    padding: 80px 20px;
+  }
+
+  .section-title {
+    text-align: center;
+    margin-bottom: 50px;
+  }
+  .section-title h2 {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: clamp(1.6rem, 4vw, 2.4rem);
+    color: var(--gold);
+    letter-spacing: 3px;
+    margin-bottom: 8px;
+  }
+  .section-title .ornament {
+    display: inline-block;
+    width: 60px; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+
+  /* ===== PRAYER TIMES ===== */
+  #prayer-section {
+    background: linear-gradient(180deg, var(--dark) 0%, var(--dark-mid) 100%);
+  }
+
+  .prayer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 18px;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .prayer-card {
+    background: var(--dark-card);
+    border: 1px solid rgba(212,168,67,0.15);
+    border-radius: 16px;
+    padding: 28px 16px;
+    text-align: center;
+    transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .prayer-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .prayer-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.4);
+    border-color: rgba(212,168,67,0.35);
+  }
+  .prayer-card:hover::before { opacity: 1; }
+
+  .prayer-card .icon {
+    font-size: 1.8rem;
+    margin-bottom: 10px;
+  }
+  .prayer-card .name {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 1rem;
+    color: var(--gold-light);
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+  }
+  .prayer-card .time {
+    font-size: 1.55rem;
+    font-weight: 600;
+    color: var(--cream);
+  }
+  .prayer-card.active {
+    border-color: var(--green-light);
+    background: linear-gradient(135deg, var(--dark-card), #1a2a1e);
+    box-shadow: 0 0 24px rgba(46,125,79,0.25);
+  }
+  .prayer-card.active .name { color: var(--green-light); }
+  .prayer-card.active::before { opacity: 1; background: linear-gradient(90deg, transparent, var(--green-light), transparent); }
+
+  .prayer-note {
+    text-align: center;
+    margin-top: 24px;
+    color: var(--text-muted);
+    font-style: italic;
+    font-size: 0.95rem;
+  }
+
+  /* ===== DUAS SECTION ===== */
+  #duas-section {
+    background: var(--dark-mid);
+  }
+
+  .duas-container {
+    max-width: 750px;
+    margin: 0 auto;
+  }
+  .dua-card {
+    background: var(--dark-card);
+    border: 1px solid rgba(212,168,67,0.12);
+    border-radius: 18px;
+    padding: 32px 28px;
+    margin-bottom: 22px;
+    transition: transform 0.3s, border-color 0.3s;
+    cursor: pointer;
+  }
+  .dua-card:hover {
+    transform: translateX(6px);
+    border-color: rgba(212,168,67,0.3);
+  }
+  .dua-card .dua-number {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--gold), #b8923a);
+    color: var(--dark);
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    line-height: 32px;
+    text-align: center;
+    font-weight: 700;
+    font-size: 0.95rem;
+    margin-bottom: 12px;
+  }
+  .dua-card .dua-title {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 1.15rem;
+    color: var(--gold-light);
+    margin-bottom: 10px;
+    letter-spacing: 1px;
+  }
+  .dua-card .dua-arabic {
+    font-size: 1.3rem;
+    color: var(--cream);
+    line-height: 1.9;
+    direction: rtl;
+    text-align: right;
+    margin-bottom: 10px;
+    font-weight: 300;
+  }
+  .dua-card .dua-english {
+    font-size: 1rem;
+    color: var(--text-muted);
+    font-style: italic;
+    line-height: 1.7;
+  }
+
+  /* ===== 30 DAYS HADITH ===== */
+  #hadith-section {
+    background: linear-gradient(180deg, var(--dark-mid), var(--dark));
+  }
+
+  .days-selector {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    max-width: 700px;
+    margin: 0 auto 34px;
+  }
+  .day-btn {
+    width: 44px; height: 44px;
+    border-radius: 10px;
+    border: 1px solid rgba(212,168,67,0.2);
+    background: var(--dark-card);
+    color: var(--text-muted);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.25s;
+  }
+  .day-btn:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+  .day-btn.active {
+    background: linear-gradient(135deg, var(--gold), #b8923a);
+    color: var(--dark);
+    border-color: var(--gold);
+    font-weight: 700;
+  }
+
+  .hadith-display {
+    max-width: 700px;
+    margin: 0 auto;
+    background: var(--dark-card);
+    border: 1px solid rgba(212,168,67,0.15);
+    border-radius: 20px;
+    padding: 36px 30px;
+    text-align: center;
+    animation: fadeIn 0.5s ease;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hadith-display .day-label {
+    font-family: 'Cinzel Decorative', serif;
+    color: var(--gold);
+    font-size: 1.1rem;
+    margin-bottom: 16px;
+    letter-spacing: 2px;
+  }
+  .hadith-display .hadith-text {
+    font-size: 1.15rem;
+    color: var(--cream);
+    line-height: 1.9;
+    font-style: italic;
+    margin-bottom: 14px;
+  }
+  .hadith-display .hadith-source {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+  }
+
+  /* ===== IFTAR TIPS ===== */
+  #tips-section {
+    background: var(--dark);
+  }
+  .tips-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 22px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  .tip-card {
+    background: var(--dark-card);
+    border: 1px solid rgba(212,168,67,0.1);
+    border-radius: 18px;
+    padding: 30px 22px;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .tip-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 35px rgba(0,0,0,0.35);
+  }
+  .tip-card .tip-icon {
+    font-size: 2rem;
+    margin-bottom: 14px;
+  }
+  .tip-card h4 {
+    font-family: 'Cinzel Decorative', serif;
+    color: var(--gold-light);
+    font-size: 1rem;
+    margin-bottom: 10px;
+    letter-spacing: 1px;
+  }
+  .tip-card p {
+    color: var(--text-muted);
+    font-size: 1rem;
+    line-height: 1.7;
+  }
+
+
+
+  /* ===== FOOTER ===== */
+  footer {
+    position: relative;
+    z-index: 1;
+    background: #070a14;
+    text-align: center;
+    padding: 50px 20px;
+    border-top: 1px solid rgba(212,168,67,0.1);
+  }
+  footer .footer-moon {
+    font-size: 2rem;
+    margin-bottom: 14px;
+  }
+  footer p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    line-height: 1.8;
+  }
+  footer .footer-dua {
+    margin-top: 16px;
+    color: var(--gold);
+    font-style: italic;
+    font-size: 1.05rem;
+  }
+
+  /* ===== NAV ===== */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 18px 30px;
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    background: rgba(10,14,26,0.75);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(212,168,67,0.1);
+    transition: padding 0.3s;
+  }
+  nav a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.95rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    transition: color 0.3s;
+    font-family: 'Cinzel Decorative', serif;
+  }
+  nav a:hover, nav a.active { color: var(--gold); }
+
+  /* ===== DECORATIVE DIVIDER ===== */
+  .divider {
+    text-align: center;
+    padding: 10px 0;
+    color: var(--gold);
+    font-size: 1.3rem;
+    letter-spacing: 12px;
+    opacity: 0.5;
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 600px) {
+    nav { gap: 14px; padding: 14px 16px; }
+    nav a { font-size: 0.72rem; letter-spacing: 0.8px; }
+    .prayer-grid { grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .prayer-card { padding: 18px 8px; }
+    .prayer-card .time { font-size: 1.2rem; }
+    .dua-card { padding: 22px 18px; }
+    .hadith-display { padding: 24px 18px; }
+
+    section { padding: 60px 16px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- STARS -->
+<div class="stars" id="stars"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="active">Home</a>
+  <a href="#prayer-section">Prayers</a>
+  <a href="#duas-section">Duas</a>
+  <a href="#hadith-section">30 Days</a>
+  <a href="#tips-section">Tips</a>
+  <a href="#aftari-section">Times</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="moon-container">
+    <div class="moon"></div>
+    <div class="moon-shadow"></div>
+  </div>
+  <h1>Ramadan Mubarak</h1>
+  <p class="subtitle">The Blessed Month of Fasting</p>
+  <p class="dua-line">
+    "O Allah, You are Al-Ghani (The Self-Sufficient),<br>
+    and I am the one in need. Grant me the blessing<br>
+    of this sacred month of Ramadan."
+  </p>
+
+  <div class="scroll-arrow" onclick="document.getElementById('prayer-section').scrollIntoView({behavior:'smooth'})">
+    <span></span>
+  </div>
+
+</section>
+
+<!-- PRAYER TIMES -->
+<section id="prayer-section">
+  <div class="section-title">
+    <h2>Prayer Times</h2>
+    <div class="ornament"></div>
+  </div>
+  <div class="prayer-grid" id="prayerGrid">
+    <!-- filled by JS -->
+  </div>
+  <p class="prayer-note">Times are approximate for Karachi, PK. Adjust as per your local Masjid.</p>
+</section>
+
+<div class="divider">✦ ✦ ✦</div>
+
+<!-- DUAS -->
+<section id="duas-section">
+  <div class="section-title">
+    <h2>Duas for Ramadan</h2>
+    <div class="ornament"></div>
+  </div>
+  <div class="duas-container" id="duaContainer">
+    <!-- filled by JS -->
+  </div>
+</section>
+
+<div class="divider">✦ ✦ ✦</div>
+
+<!-- 30 DAYS HADITH -->
+<section id="hadith-section">
+  <div class="section-title">
+    <h2>30 Days of Ramadan</h2>
+    <div class="ornament"></div>
+  </div>
+  <div class="days-selector" id="daySelector"></div>
+  <div class="hadith-display" id="hadithDisplay"></div>
+</section>
+
+<div class="divider">✦ ✦ ✦</div>
+
+<!-- IFTAR TIPS -->
+<section id="tips-section">
+  <div class="section-title">
+    <h2>Sehri & Iftar Tips</h2>
+    <div class="ornament"></div>
+  </div>
+  <div class="tips-grid" id="tipsGrid"></div>
+</section>
+
+<div class="divider">✦ ✦ ✦</div>
+
+<!-- AFTARI TIMES -->
+<section id="aftari-section">
+  <div class="section-title">
+    <h2>Sehri & Aftari Time</h2>
+    <div class="ornament"></div>
+  </div>
+
+  <div style="max-width:680px; margin:0 auto; display:flex; gap:22px; flex-wrap:wrap; justify-content:center;">
+
+    <!-- SEHRI CARD -->
+    <div style="flex:1; min-width:260px; background:var(--dark-card); border:1px solid rgba(212,168,67,0.18); border-radius:20px; padding:36px 28px; text-align:center; position:relative; overflow:hidden;">
+      <div style="position:absolute; top:0; left:0; right:0; height:3px; background:linear-gradient(90deg, transparent, #7ec8a0, transparent);"></div>
+      <div style="font-size:2.8rem; margin-bottom:10px;">🌙</div>
+      <div style="font-family:'Cinzel Decorative',serif; color:#7ec8a0; font-size:1.2rem; letter-spacing:2px; margin-bottom:18px;">SEHRI</div>
+      <div style="font-size:3.6rem; font-weight:700; color:var(--cream); line-height:1;" id="sehri-time">04:52</div>
+      <div style="color:var(--text-muted); font-size:0.92rem; margin-top:10px; letter-spacing:1px;">Last Time</div>
+      <div style="margin-top:22px; padding-top:18px; border-top:1px solid rgba(212,168,67,0.1);">
+        <div style="color:var(--text-muted); font-size:0.95rem; font-style:italic;">Pray Fajr before Suhoor time ends</div>
+      </div>
+    </div>
+
+    <!-- AFTARI CARD -->
+    <div style="flex:1; min-width:260px; background:var(--dark-card); border:1px solid rgba(212,168,67,0.18); border-radius:20px; padding:36px 28px; text-align:center; position:relative; overflow:hidden;">
+      <div style="position:absolute; top:0; left:0; right:0; height:3px; background:linear-gradient(90deg, transparent, var(--gold), transparent);"></div>
+      <div style="font-size:2.8rem; margin-bottom:10px;">🌅</div>
+      <div style="font-family:'Cinzel Decorative',serif; color:var(--gold-light); font-size:1.2rem; letter-spacing:2px; margin-bottom:18px;">AFTARI</div>
+      <div style="font-size:3.6rem; font-weight:700; color:var(--cream); line-height:1;" id="aftari-time">18:22</div>
+      <div style="color:var(--text-muted); font-size:0.92rem; margin-top:10px; letter-spacing:1px;">Iftar Time</div>
+      <div style="margin-top:22px; padding-top:18px; border-top:1px solid rgba(212,168,67,0.1);">
+        <div style="color:var(--text-muted); font-size:0.95rem; font-style:italic;">Break your fast with Dates & Water — Sunnah</div>
+      </div>
+    </div>
+
+  </div>
+
+  <p style="text-align:center; margin-top:22px; color:var(--text-muted); font-style:italic; font-size:0.92rem;">Times are for Karachi, PK. Adjust as per your local Masjid.</p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-moon">🌙</div>
+  <p>May Allah bless you with patience, gratitude, and peace throughout Ramadan.</p>
+  <p class="footer-dua">"O Allah, let us reach Ramadan and help us in fasting and standing in prayer."</p>
+  <p style="margin-top:22px; font-size:0.82rem; color:#5a5240;">© 2026 Ramadan Mubarak Website</p>
+</footer>
+
+<!-- ============================================================ -->
+<!-- JS -->
+<!-- ============================================================ -->
+<script>
+(function(){
+
+  // ===== STARS =====
+  const starsEl = document.getElementById('stars');
+  for(let i = 0; i < 120; i++){
+    const s = document.createElement('div');
+    s.className = 'star';
+    const size = Math.random()*2.8+1;
+    s.style.cssText = `width:${size}px;height:${size}px;top:${Math.random()*100}%;left:${Math.random()*100}%;--dur:${2+Math.random()*3}s;animation-delay:${Math.random()*3}s`;
+    starsEl.appendChild(s);
+  }
+
+  // ===== NAV ACTIVE =====
+  const navLinks = document.querySelectorAll('nav a');
+  const sections = document.querySelectorAll('section[id], .hero');
+  window.addEventListener('scroll', ()=>{
+    let current = '';
+    sections.forEach(s=>{
+      if(window.scrollY >= s.offsetTop - 200) current = s.id;
+    });
+    navLinks.forEach(a=> a.classList.toggle('active', a.getAttribute('href')==='#'+current));
+  });
+
+  // ===== PRAYER TIMES (static demo for Karachi) =====
+  const prayers = [
+    { name:'Fajr',   time:'04:52', icon:'🌙' },
+    { name:'Sunrise', time:'06:18', icon:'🌅' },
+    { name:'Dhuhr',  time:'12:10', icon:'☀️' },
+    { name:'Asr',    time:'15:48', icon:'🕋' },
+    { name:'Maghrib',time:'18:22', icon:'🌇' },
+    { name:'Isha',   time:'19:48', icon:'⭐' }
+  ];
+  const grid = document.getElementById('prayerGrid');
+  const now = new Date();
+  const nowMin = now.getHours()*60 + now.getMinutes();
+
+  let nextPrayer = null, nextMin = Infinity;
+  prayers.forEach(p=>{
+    const [h,m] = p.time.split(':').map(Number);
+    const pMin = h*60+m;
+    if(pMin > nowMin && pMin < nextMin){ nextMin=pMin; nextPrayer=p.name; }
+  });
+
+  prayers.forEach(p=>{
+    const card = document.createElement('div');
+    card.className = 'prayer-card' + (p.name===nextPrayer ? ' active' : '');
+    card.innerHTML = `<div class="icon">${p.icon}</div><div class="name">${p.name}</div><div class="time">${p.time}</div>`;
+    grid.appendChild(card);
+  });
+
+  // ===== DUAS =====
+  const duas = [
+    {
+      title:'Dua for Breaking Fast (Iftar)',
+      arabic:'اللهم إنك أسهلت وأكثر فيك البركة',
+      english:'"O Allah, You have made it easy and multiplied the blessings in You. Accept my fast and grant me Your mercy."'
+    },
+    {
+      title:'Dua at Sehri (Before Dawn)',
+      arabic:'اللهم وفّق من يصوم لك ويقوم لك',
+      english:'"O Allah, grant success to those who fast for You and stand in prayer for You. Grant us patience and gratitude."'
+    },
+    {
+      title:'Dua for Laylat ul-Qadr',
+      arabic:'اللهم إنك العفو الكريم تحب العفو فعف عني',
+      english:'"O Allah, You are the Most Forgiving and the Most Generous. You love to forgive, so forgive me."'
+    },
+    {
+      title:'Dua for Seeking Forgiveness',
+      arabic:'رب اغفر لي وتب عليّ إنك أنت التوّاب الرحيم',
+      english:'"O Lord, forgive me and accept my repentance. Verily You are the Most Accepting of Repentance, the Most Merciful."'
+    },
+    {
+      title:'Dua at the End of Ramadan',
+      arabic:'اللهم أبلغنا رمضان وأعنّا على صيامه وقيامه',
+      english:'"O Allah, let us reach Ramadan and help us in fasting and standing in prayer throughout this blessed month."'
+    }
+  ];
+  const duaC = document.getElementById('duaContainer');
+  duas.forEach((d,i)=>{
+    duaC.innerHTML += `
+      <div class="dua-card">
+        <div class="dua-number">${i+1}</div>
+        <div class="dua-title">${d.title}</div>
+        <div class="dua-arabic">${d.arabic}</div>
+        <div class="dua-english">${d.english}</div>
+      </div>`;
+  });
+
+  // ===== 30 DAYS =====
+  const hadiths = [
+    "Allah's Messenger (ﷺ) said: 'Ramadan is a month of patience; and the reward of patience is Jannah.' – Reported in Ibn Khuzaymah",
+    "The Prophet (ﷺ) said: 'Whoever fasts Ramadan out of faith and hoping for reward, his previous sins will be forgiven.' – Bukhari & Muslim",
+    "He (ﷺ) said: 'In every day of Ramadan, Allah frees people from the Fire.' – Ibn Majah",
+    "The Prophet (ﷺ) advised: 'Hasten to break your fast, for the blessed have done so.' – Abu Dawud",
+    "He (ﷺ) said: 'A fasting person's prayer is like a seventy-fold increase.' – Bukhari",
+    "The Prophet (ﷺ) said: 'Increase your worship in the last ten days of Ramadan.' – Muslim",
+    "He (ﷺ) said: 'Whoever stands in Laylat al-Qadr, all his previous sins are forgiven.' – Bukhari & Muslim",
+    "The Prophet (ﷺ) said: 'Ramadan is the month in which the Quran was first revealed.' – Bukhari",
+    "He (ﷺ) said: 'Make your Suhoor a meal, even if it is a sip of water.' – Abu Dawud",
+    "The Prophet (ﷺ) said: 'The one who fasts and prays at night will enter Jannah easily.' – Bukhari & Muslim",
+    "He (ﷺ) said: 'Charity in Ramadan is equal to seventy times charity in other months.' – Ibn Majah",
+    "The Prophet (ﷺ) said: 'Recite the Quran abundantly in Ramadan, for it is the month of the Quran.' – Al-Hakim",
+    "He (ﷺ) said: 'The gates of Heaven open in the first ten days of Ramadan.' – Ahmad",
+    "The Prophet (ﷺ) said: 'In the middle ten days, Allah's mercy descends.' – Ahmad",
+    "He (ﷺ) said: 'The last ten days bring salvation from the Fire of Hell.' – Ahmad",
+    "The Prophet (ﷺ) said: 'Do not let your companions go hungry; feed them, and Allah will feed you.' – Al-Hakim",
+    "He (ﷺ) said: 'Supplicate abundantly in Ramadan; Allah is very generous in this month.' – Bukhari",
+    "The Prophet (ﷺ) said: 'Breaking the fast with dates and water is the Sunnah.' – Abu Dawud",
+    "He (ﷺ) said: 'Reciting one verse of the Quran earns you the reward of one good deed.' – Al-Hakim",
+    "The Prophet (ﷺ) said: 'Strengthen the bonds of kinship in Ramadan; visit your family.' – Al-Bukhari",
+    "He (ﷺ) said: 'Keep your tongue free of sins during the fast; it is a pillar of fasting.' – Al-Hakim",
+    "The Prophet (ﷺ) said: 'Perform I'tikaf in the last ten nights to find Laylat al-Qadr.' – Bukhari & Muslim",
+    "He (ﷺ) said: 'Ramadan is a month to repent; make the most of it.' – Abu Dawud",
+    "The Prophet (ﷺ) said: 'Give to the poor in Ramadan; this purifies your wealth.' – Al-Hakim",
+    "He (ﷺ) said: 'A fast person who refrains from bad speech is closer to Allah.' – Bukhari",
+    "The Prophet (ﷺ) said: 'Pray Taraweeh in congregation; it is a great sunnah of Ramadan.' – Bukhari & Muslim",
+    "He (ﷺ) said: 'Finish the Quran at least once during Ramadan for immense reward.' – Al-Hakim",
+    "The Prophet (ﷺ) said: 'Eat Suhoor; there is a blessing in it.' – Bukhari & Muslim",
+    "He (ﷺ) said: 'Remember Allah as much as you can in Ramadan.' – Muslim",
+    "The Prophet (ﷺ) said: 'End Ramadan with gratitude; Allah loves the grateful.' – Bukhari"
+  ];
+
+  const daySel = document.getElementById('daySelector');
+  const hadithDisp = document.getElementById('hadithDisplay');
+  let activeDay = 0;
+
+  for(let i=0;i<30;i++){
+    const btn = document.createElement('button');
+    btn.className = 'day-btn' + (i===0?' active':'');
+    btn.textContent = i+1;
+    btn.onclick = ()=>{ activeDay=i; updateDays(); };
+    daySel.appendChild(btn);
+  }
+
+  function updateDays(){
+    document.querySelectorAll('.day-btn').forEach((b,i)=> b.classList.toggle('active', i===activeDay));
+    hadithDisp.style.animation = 'none';
+    hadithDisp.offsetHeight; // reflow
+    hadithDisp.style.animation = '';
+    hadithDisp.innerHTML = `<div class="day-label">Day ${activeDay+1} of Ramadan</div>
+      <div class="hadith-text">"${hadiths[activeDay]}"</div>
+      <div class="hadith-source">— Daily Reminder</div>`;
+  }
+  updateDays();
+
+  // ===== IFTAR / SEHRI TIPS =====
+  const tips = [
+    { icon:'🥜', title:'Start with Dates & Water', text:'Following the Sunnah, break your fast with dates and water. It replenishes energy naturally and gently prepares your digestive system.' },
+    { icon:'🍲', title:'Eat Light at Sehri', text:'Keep Sehri simple — oats, yogurt, fruits, and plenty of water. Avoid heavy or fried foods before dawn to maintain energy.' },
+    { icon:'💧', title:'Stay Hydrated', text:'Drink water slowly and in sips after Iftar. Gulping water can cause bloating. Spread water intake over the evening hours.' },
+    { icon:'🚶', title:'Light Exercise After Iftar', text:'A short walk after Iftar aids digestion and keeps you active. Avoid intense workouts; save gentle stretching for after Taraweeh.' },
+    { icon:'🌿', title:'Eat Wholesome Foods', text:'Choose whole grains, lean proteins, fruits, and vegetables. Avoid sugary sweets and excessive salt to maintain stable energy levels.' },
+    { icon:'🛌', title:'Rest & Sleep Well', text:'Prioritize quality sleep, especially before Sehri. A well-rested body makes fasting easier and keeps your mind sharp for prayers.' }
+  ];
+  const tipsG = document.getElementById('tipsGrid');
+  tips.forEach(t=>{
+    tipsG.innerHTML += `<div class="tip-card"><div class="tip-icon">${t.icon}</div><h4>${t.title}</h4><p>${t.text}</p></div>`;
+  });
+
+})();
+</script>
+</body>
+</html>
